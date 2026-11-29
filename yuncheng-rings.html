@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="运城的年轮：从西侯度的第一堆火到 2025 年，十二道年轮压进一条可播放的时间轴。圆心从安邑到蒲州再到运城，盐一直没换。附中心城区四片区、十三县市区对照与名词小词典。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6f4ee'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23a8791f' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23a8791f'/%3E%3C/svg%3E">
+<title>运城的年轮</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"></noscript>
+<style>
+:root{
+  --paper:#f7f4ec;
+  --paper-2:#fbf9f2;
+  --ink:#211d18;
+  --ink-soft:#5c554a;
+  --ink-faint:#9a9081;
+  --line:#e3dccb;
+  --accent:#a8791f;
+  --salt:#7fa3ad;
+  --gold:#c9a24a;
+  --red:#b3271e;
+  --serif:'Noto Serif SC','Source Han Serif SC','Songti SC','SimSun',serif;
+  --sans:'Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--paper);color:var(--ink);
+  line-height:1.8;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,transparent 0,transparent 3px,rgba(40,30,15,.012) 3px,rgba(40,30,15,.012) 4px);
+}
+::selection{background:rgba(168,121,31,.18);color:var(--ink)}
+.page{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 24px}
+
+.back-home{
+  position:fixed;top:16px;left:18px;z-index:120;
+  font-size:.8rem;letter-spacing:.04em;
+  color:var(--ink-soft);text-decoration:none;
+  padding:8px 16px;border-radius:999px;
+  background:var(--paper-2);border:1px solid var(--line);
+  transition:all .25s;
+}
+.back-home:hover{color:var(--red);border-color:var(--red)}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:88vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  position:relative;padding:14vh 24px 8vh;overflow:hidden;
+}
+.hero-rings{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);z-index:0;pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:760px}
+.hero-eyebrow{font-size:.78rem;letter-spacing:.46em;color:var(--ink-faint);font-weight:500;margin-bottom:1.8rem}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.7rem,9.5vw,5.2rem);letter-spacing:.12em;line-height:1.08;color:var(--ink)}
+.hero h1::after{content:'';display:block;width:96px;height:3px;margin:1.5rem auto 0;background:var(--accent)}
+.hero-sub{margin-top:1.8rem;font-size:1.02rem;color:var(--ink-soft);line-height:2;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-tags{margin-top:2rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero-tags span{font-size:.78rem;letter-spacing:.1em;color:var(--ink-soft);padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2)}
+.hero-scroll{margin-top:3rem;font-size:.8rem;letter-spacing:.24em;color:var(--ink-faint);position:relative;z-index:1;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ===== section ===== */
+section{padding:7vh 0;border-top:1px solid var(--line)}
+.sec-eyebrow{font-size:.74rem;letter-spacing:.34em;color:var(--accent);font-weight:500;margin-bottom:.9rem}
+.sec-title{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,4.4vw,2.3rem);letter-spacing:.04em;color:var(--ink);margin-bottom:.5rem}
+.sec-kicker{font-size:.85rem;color:var(--ink-faint);letter-spacing:.08em;margin-bottom:1.4rem}
+.lead{font-size:1.04rem;color:var(--ink-soft);max-width:700px}
+.lead + .lead{margin-top:1rem}
+.lead strong{color:var(--ink);font-weight:700}
+em.q{font-style:normal;color:var(--red);font-weight:500}
+
+/* 数据条 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:2rem 0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--paper-2);padding:16px 14px}
+.stat .k{font-size:.72rem;letter-spacing:.12em;color:var(--ink-faint)}
+.stat .v{font-family:var(--serif);font-weight:700;font-size:1.28rem;color:var(--ink);margin-top:4px;line-height:1.3}
+.stat .n{font-size:.72rem;color:var(--ink-faint);margin-top:3px}
+
+/* 图 */
+.mapwrap{margin:2.2rem 0;padding:18px 16px 12px;border:1px solid var(--line);border-radius:18px;background:var(--paper-2)}
+.mapwrap svg{display:block;width:100%;height:auto}
+.mapwrap svg text{font-family:var(--serif)}
+.mapcap{margin-top:10px;font-size:.76rem;color:var(--ink-faint);letter-spacing:.04em;text-align:center}
+
+/* 时间轴 */
+.timeline{position:relative;margin:2.2rem 0 0;padding-left:1.6rem;border-left:2px solid var(--line)}
+.tl-item{position:relative;margin-bottom:1.9rem}
+.tl-item::before{content:'';position:absolute;left:-1.6rem;top:.5rem;width:12px;height:12px;margin-left:-7px;border-radius:50%;background:var(--accent);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--accent)}
+.tl-when{font-family:var(--serif);font-weight:700;font-size:.95rem;color:var(--accent);letter-spacing:.06em}
+.tl-what{font-size:.98rem;color:var(--ink);margin-top:3px;font-weight:500}
+.tl-desc{font-size:.92rem;color:var(--ink-soft);margin-top:4px;line-height:1.85}
+
+/* 结构表 */
+.struct{width:100%;border-collapse:collapse;margin:1.8rem 0;font-size:.92rem}
+.struct th,.struct td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.struct thead th{font-size:.74rem;letter-spacing:.16em;color:var(--ink-faint);font-weight:500;border-bottom:2px solid var(--line)}
+.struct tbody th{font-family:var(--serif);font-weight:700;color:var(--ink);white-space:nowrap;width:92px}
+.struct td{color:var(--ink-soft)}
+.struct td b{color:var(--ink);font-weight:700}
+
+/* 四向 */
+.dirs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:1.8rem 0}
+.dir{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)}
+.dir .h{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dir .h .arrow{color:var(--accent);font-size:1.1rem}
+.dir p{font-size:.9rem;color:var(--ink-soft);line-height:1.8}
+.dir .tagx{display:inline-block;margin-top:8px;font-size:.72rem;letter-spacing:.08em;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.04);color:var(--ink-faint)}
+
+/* 提示 */
+.aside{margin:2.2rem 0;padding:1.6rem 1.8rem;border-radius:18px;background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--accent)}
+.aside h3{font-family:var(--serif);font-size:1.02rem;font-weight:700;margin-bottom:.7rem;color:var(--ink)}
+.aside p{font-size:.94rem;color:var(--ink-soft)}
+.aside p + p{margin-top:.6rem}
+
+/* 方法卡 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:2rem 0}
+.card{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)}
+.card .no{font-family:var(--serif);font-weight:900;font-size:1.5rem;color:var(--accent);line-height:1}
+.card h4{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--ink);margin:.5rem 0 .5rem}
+.card p{font-size:.88rem;color:var(--ink-soft);line-height:1.8}
+
+/* 词典 */
+.gloss{margin:1.6rem 0}
+.gloss dt{font-family:var(--serif);font-weight:700;color:var(--ink);margin-top:14px;font-size:.98rem}
+.gloss dd{font-size:.92rem;color:var(--ink-soft);margin-top:3px;line-height:1.85}
+
+/* 对照表 */
+.cmp{width:100%;border-collapse:collapse;margin:1.8rem 0;font-size:.88rem}
+.cmp th,.cmp td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font-size:.74rem;letter-spacing:.14em;color:var(--ink-faint);font-weight:500}
+.cmp tbody th{font-family:var(--serif);font-weight:700;color:var(--ink);white-space:nowrap}
+.cmp td{color:var(--ink-soft)}
+.cmp .lv{display:inline-block;font-size:.72rem;letter-spacing:.08em;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.lv.core{background:rgba(168,121,31,.14);color:#8a6216}
+.lv.wing{background:rgba(127,163,173,.2);color:#3f6470}
+.lv.pt{background:rgba(0,0,0,.05);color:var(--ink-faint)}
+.tscroll{overflow-x:auto}
+
+footer.site-foot{margin-top:9vh;padding:26px 0 8vh;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-faint);letter-spacing:.06em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ===== 年轮模拟器 ===== */
+.stage{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(252px,.88fr);grid-template-areas:"map era" "nav era";align-items:start;gap:14px 16px;margin:2rem 0 0;padding:14px;border:1px solid var(--line);border-radius:22px;background:var(--paper-2)}
+.stage-map{grid-area:map;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f4f0e4}
+.stage-map svg{display:block;width:100%;height:auto}
+.stage-side{grid-area:era;min-width:0}
+.era{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2);min-height:290px}
+.era-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.era-no{font-family:var(--serif);font-weight:900;font-size:1.7rem;color:var(--accent);line-height:1}
+.era-name{font-family:var(--serif);font-weight:700;font-size:1.25rem;color:var(--ink);letter-spacing:.08em}
+.era-years{font-size:.76rem;letter-spacing:.08em;color:var(--ink-faint);width:100%}
+.era-title{font-family:var(--serif);font-weight:700;font-size:.98rem;color:var(--ink);margin-top:10px;line-height:1.6}
+.era-text{font-size:.88rem;color:var(--ink-soft);margin-top:8px;line-height:1.85}
+.era-ev{list-style:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.era-ev li{display:grid;grid-template-columns:96px 1fr;gap:8px;font-size:.8rem;line-height:1.7;padding:3px 0}
+.era-ev .y{font-family:var(--serif);font-weight:700;color:var(--accent)}
+.era-ev .x{color:var(--ink-soft)}
+.ringnav{grid-area:nav;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ringnav button{font-family:var(--sans);text-align:left;font-size:.76rem;line-height:1.35;padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);cursor:pointer;transition:all .2s;display:flex;gap:7px;align-items:center}
+.ringnav button i{font-style:normal;font-family:var(--serif);color:var(--ink-faint);flex:0 0 auto}
+.ringnav button:hover{border-color:var(--accent);color:var(--ink)}
+.ringnav button.cur{background:rgba(168,121,31,.12);border-color:var(--accent);color:var(--ink)}
+.ringnav button.cur i{color:var(--accent)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2)}
+.bar button{font-family:var(--sans);font-size:.86rem;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 16px;transition:all .2s;min-width:40px}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+.bar .play{background:var(--accent);border-color:var(--accent);color:#fff;padding:7px 20px;min-width:96px}
+.bar .play:hover{background:#8f6517;color:#fff}
+.bar input[type=range]{flex:1 1 220px;min-width:0;accent-color:var(--accent);height:22px;cursor:pointer}
+.bar .tm{font-family:var(--serif);font-size:.86rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+.hud{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:10px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hud div{background:var(--paper-2);padding:11px 12px}
+.hud .k{font-size:.7rem;letter-spacing:.12em;color:var(--ink-faint)}
+.hud .v{font-family:var(--serif);font-weight:700;font-size:1.02rem;color:var(--ink);margin-top:2px;line-height:1.35}
+.sim-note{margin-top:12px;font-size:.78rem;color:var(--ink-faint);line-height:1.8}
+
+/* 地图内元素 */
+#ringMap text{font-family:var(--serif);fill:var(--ink-soft);pointer-events:none}
+#ringMap .lm{font-size:11px;fill:#7c7261;letter-spacing:.14em}
+#ringMap .far{font-size:12px;fill:#b5ab97;letter-spacing:.3em}
+#ringMap .sl{font-size:10.5px;fill:#4a4337;paint-order:stroke;stroke:#f4f0e4;stroke-width:2.6px;stroke-linejoin:round}
+#ringMap .ll{font-size:9px;fill:#7c7261;paint-order:stroke;stroke:#f4f0e4;stroke-width:2.4px;stroke-linejoin:round}
+#ringMap .ct{font-size:10px;letter-spacing:.2em;fill:var(--red);paint-order:stroke;stroke:#f4f0e4;stroke-width:3px;stroke-linejoin:round}
+.b{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .5s ease}
+.b.on{opacity:.9;transform:scale(1)}
+.pop{opacity:0;transition:opacity .5s ease}
+.pop.on{opacity:1}
+.erc{fill:none;stroke:var(--accent);stroke-width:.8;opacity:0}
+#cog{transition:transform .7s ease,opacity .4s ease}
+#cog circle{fill:none;stroke:var(--red);stroke-width:1.1}
+#cog line{stroke:var(--red);stroke-width:.9}
+
+@media(max-width:860px){
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "era" "nav"}
+  .stage-map,.stage-side,.era,.ringnav{min-width:0}
+  .ringnav{grid-template-columns:repeat(2,1fr)}
+  .hud{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .dirs{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .struct tbody th{width:auto;white-space:normal}
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .era-ev li{grid-template-columns:84px 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .b,.pop{transition:none}
+  .hero-scroll{animation:none}
+}
+/* ── HERO-AXIS v1 ── */
+.hero{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding-left:24px!important;padding-right:24px!important;}
+.hero>*{margin-left:auto!important;margin-right:auto!important;justify-content:center!important;text-align:center!important}
+.hero>.hero-rings{grid-column:auto!important}
+.hero h1::after{margin-left:auto!important;margin-right:auto!important}
+/* ── /HERO-AXIS v1 ── */
+</style>
+</head>
+<body>
+<div class="page">
+
+<a class="back-home" href="index.html">← zzht</a>
+
+<header class="hero">
+  <div class="hero-rings">
+    <svg width="680" height="680" viewBox="0 0 680 680" fill="none" aria-hidden="true">
+      <!-- 偏心年轮：三组圆心不重合的环 -->
+      <g stroke="#e3d9c4" stroke-width="1">
+        <circle cx="420" cy="330" r="36"/><circle cx="420" cy="330" r="51"/>
+      </g>
+      <g stroke="#e0d5bd" stroke-width="1">
+        <circle cx="250" cy="412" r="44"/><circle cx="250" cy="412" r="60"/>
+      </g>
+      <g stroke="#d9cbab" stroke-width="1">
+        <circle cx="352" cy="362" r="46"/><circle cx="352" cy="362" r="68"/><circle cx="352" cy="362" r="92"/>
+        <circle cx="352" cy="362" r="118"/><circle cx="352" cy="362" r="146"/><circle cx="352" cy="362" r="176"/>
+        <circle cx="352" cy="362" r="208"/><circle cx="352" cy="362" r="242"/><circle cx="352" cy="362" r="278"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">历史 · 地理 · 山西运城</div>
+    <h1>运城的年轮</h1>
+    <p class="hero-sub">黄河在风陵渡拐了一个直角，围出一块叫河东的地方。<br>圆心换过三次——安邑、蒲州、运城；盐，一直没换。</p>
+    <div class="hero-tags">
+      <span>距今约 243 万年 → 2025</span><span>十二道年轮</span><span>十三个县市区</span><span>可播放的年轮模拟器</span><span>全部由代码渲染</span>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ 往下读</div>
+</header>
+
+<!-- ========== 年轮模拟器 ========== -->
+<section id="rings">
+  <div class="sec-eyebrow">年轮模拟器</div>
+  <h2 class="sec-title">十二道年轮</h2>
+  <div class="sec-kicker">按一次播放，从西侯度的第一堆火走到 2025 年</div>
+
+  <div class="stage" id="stage" tabindex="0" aria-label="运城年轮模拟器。左右方向键切换年轮，空格键播放或暂停。">
+    <div class="stage-map">
+      <svg id="ringMap" viewBox="0 0 585 577" role="img" aria-label="运城市域年轮示意图：黄河在西侧和南侧围出运城盆地，中条山横亘南缘，盐池位于运城城南，各县市点位随年代出现"></svg>
+    </div>
+    <div class="stage-side">
+      <div class="era" id="era" aria-live="polite">
+        <div class="era-top"><span class="era-no" id="eraNo">一</span><span class="era-name" id="eraName">远火</span><span class="era-years" id="eraYears"></span></div>
+        <div class="era-title" id="eraTitle"></div>
+        <p class="era-text" id="eraText"></p>
+        <ul class="era-ev" id="eraEv"></ul>
+      </div>
+    </div>
+    <div class="ringnav" id="ringnav"></div>
+  </div>
+
+  <div class="bar">
+    <button type="button" id="prevBtn" aria-label="上一道年轮">‹ 上一环</button>
+    <button type="button" id="playBtn" class="play" aria-label="播放">▶ 播放</button>
+    <button type="button" id="nextBtn" aria-label="下一道年轮">下一环 ›</button>
+    <input type="range" id="scrub" min="0" max="11.99" step="0.01" value="0" aria-label="拖动时间轴">
+    <span class="tm" id="tm">00:00 / 01:30</span>
+  </div>
+
+  <div class="hud">
+    <div><div class="k">当前年轮</div><div class="v" id="hRing">1 / 12</div></div>
+    <div><div class="k">环心</div><div class="v" id="hCen">—</div></div>
+    <div><div class="k">已出现城址 · 遗址</div><div class="v" id="hSite">0 处</div></div>
+    <div><div class="k">示意建筑</div><div class="v" id="hBld">0 栋</div></div>
+    <div><div class="k">画面</div><div class="v">代码渲染</div></div>
+  </div>
+
+  <p class="sim-note">这是一张<strong>示意图</strong>：各县市点位按经纬度近似投影，河道、山体为手绘示意，不按比例尺，不作为行政区划依据。图中的“建筑”是程序按固定种子生成的色块，只表达“哪里先长、朝哪里长”，<strong>不是实测建筑数据</strong>。年轮的疏密取“每环等长”，不等比于真实年数。要看准确的界线，请以自然资源和规划部门公布的总规图件为准。</p>
+  <noscript><p class="sim-note">年轮模拟器需要启用 JavaScript 才能播放；下面的文字部分不受影响。</p></noscript>
+</section>
+
+<!-- ========== 方法论 ========== -->
+<section id="method">
+  <div class="sec-eyebrow">先立一把尺子</div>
+  <h2 class="sec-title">怎样才算读懂运城</h2>
+  <div class="sec-kicker">不要先看 GDP 排名，先看地图，再看地图是哪一年的</div>
+  <p class="lead">城市不是平地上长出来的方块，而是<strong>一件事反复发生留下的痕迹</strong>。看运城，本质上是在问：<em class="q">必须在这里发生的那件事是什么？</em>——答案是盐。因为盐在这里，先民才在池北台地聚居；因为要收盐税，衙门才一次次往池边搬；因为盐不产了，城才掉头去找化工、找机场和高铁站。那件事变了，城市就要换一个方向长。</p>
+
+  <div class="cards">
+    <div class="card"><div class="no">壹</div><h4>起点</h4><p>运城的起点有三个候选，分属三个年代：传说与考古意义上的安邑（夏县）、渡口意义上的蒲州（永济）、盐务意义上的路村（今运城老城）。今天这座城的直接起点只有一个——1356 年为盐务筑的那座土城。</p></div>
+    <div class="card"><div class="no">贰</div><h4>第一次拓宽</h4><p>每一次拓宽都能在图上找到一条线。1935 年是南同蒲铁路，1990 年代是往东的禹都开发区，2005 年之后是通往机场的干道，2014 年是通往运城北站的那条中轴。盐池南面始终没有线，因为那条线画不下去。</p></div>
+    <div class="card"><div class="no">叁</div><h4>老城 / 新区</h4><p>老城是九里十三步的凤凰城，窄、密，南门正对盐池的中禁门。新区一圈圈往北叠：禹都、空港、北部新城、盐湖高新区。两者之间不隔河，隔的是涑水街——这条街是老城与新城公认的分界。</p></div>
+    <div class="card"><div class="no">肆</div><h4>政府与 CBD</h4><p>市人民政府仍在老城东段的河东街，新的行政、教育、医疗功能向北部新城疏解。运城没有摩天楼 CBD，商业重心在老城的人民路—解放路一带，是一座“弱中心”的城市。</p></div>
+    <div class="card"><div class="no">伍</div><h4>产业与人口</h4><p>产业决定形态：盐务专城是单中心的，煤焦铝在河津呈点状组团，果业县的县城散布在涑水河川道上。人口决定动作：全市在减少、盐湖区在增加，于是动作是“做大中心城区、收缩乡村”。</p></div>
+    <div class="card"><div class="no">陆</div><h4>东南西北四问</h4><p>北边是新城与产业，东边是机场与物流，西边是关公文旅与同城化，南边是盐池和中条山。<strong>被禁止的方向，往往比被鼓励的方向信息量更大。</strong></p></div>
+  </div>
+
+  <div class="aside">
+    <h3>关于本页的地图</h3>
+    <p>上面和下面的每一张图都是<strong>示意图</strong>，只表达各板块之间的相对方位与结构关系（比如“盐池在南、老城在池北、中条山在池南”），不按比例尺、不作为行政区划依据，也不加载任何在线地图底图。要看准确的界线，请以自然资源和规划部门公布的总规图件为准。</p>
+  </div>
+</section>
+
+<!-- ========== 壹 市域 ========== -->
+<section id="basin">
+  <div class="sec-eyebrow">壹 · 市域</div>
+  <h2 class="sec-title">一池盐，两道山，一条拐直角的河</h2>
+  <div class="sec-kicker">运城市 · 1 区 2 市 10 县 · 约 1.42 万平方公里</div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">2025 年 GDP</div><div class="v">2248.0 亿</div><div class="n">按不变价增长 6.0%</div></div>
+    <div class="stat"><div class="k">常住人口</div><div class="v">463.23 万</div><div class="n">比上年末减少 3.96 万</div></div>
+    <div class="stat"><div class="k">三次产业比</div><div class="v">16.4 : 32.3 : 51.3</div><div class="n">农业占比仍近 16%</div></div>
+    <div class="stat"><div class="k">城镇化率</div><div class="v">55.49%</div><div class="n">一年提高 1.03 个百分点</div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">全国重点文物保护单位</div><div class="v">102 处</div><div class="n">号称“国宝第一市”</div></div>
+    <div class="stat"><div class="k">黄河流经</div><div class="v">8 个县（市、区）</div><div class="n">西、南各一道</div></div>
+    <div class="stat"><div class="k">城镇开发边界（2035）</div><div class="v">611.40 km²</div><div class="n">省政府批复上限</div></div>
+    <div class="stat"><div class="k">民航旅客（2025）</div><div class="v">287.3 万人次</div><div class="n">39 条航线，增长 12.9%</div></div>
+  </div>
+
+  <div class="mapwrap">
+    <svg viewBox="0 0 680 170" role="img" aria-label="运城盆地由北向南剖面示意图：汾河谷地、峨嵋台地、涑水河川道、盐池、中条山、山南塬、黄河">
+      <rect x="0" y="0" width="680" height="170" fill="#fbf9f2"/>
+      <!-- 剖面基线 -->
+      <path d="M20 122 H112 V96 H206 V126 H376 V134 H438 V126 H470 L492 62 L512 92 L534 36 L556 84 L576 110 H612 L642 134 H664 V150 H20 Z" fill="#e9dfc8"/>
+      <path d="M20 122 H112 V96 H206 V126 H376 V134 H438 V126 H470 L492 62 L512 92 L534 36 L556 84 L576 110 H612 L642 134 H664" fill="none" stroke="#a8791f" stroke-width="1.4"/>
+      <!-- 汾河 -->
+      <path d="M40 122 q10 -5 20 0 t20 0 t20 0" fill="none" stroke="#8ea9b8" stroke-width="3" stroke-linecap="round"/>
+      <!-- 涑水河川道上的县城色块 -->
+      <g fill="#c9a24a" opacity=".85">
+        <rect x="226" y="118" width="6" height="8" rx="1"/><rect x="238" y="116" width="7" height="10" rx="1"/><rect x="252" y="119" width="5" height="7" rx="1"/>
+        <rect x="286" y="112" width="10" height="14" rx="1.5"/><rect x="300" y="108" width="12" height="18" rx="1.5"/><rect x="316" y="114" width="9" height="12" rx="1.5"/><rect x="330" y="117" width="7" height="9" rx="1"/>
+      </g>
+      <!-- 盐池畦格 -->
+      <g>
+        <rect x="378" y="127" width="58" height="6" fill="#a8c3cd"/>
+        <path d="M378 127h58M390 127v6M402 127v6M414 127v6M426 127v6" stroke="#fbf9f2" stroke-width=".8"/>
+      </g>
+      <!-- 中条山纹理 -->
+      <g stroke="#a3977a" stroke-width=".8" opacity=".8">
+        <path d="M480 104 l5 -7 l5 7 M498 84 l5 -7 l5 7 M516 100 l5 -7 l5 7 M534 62 l5 -7 l5 7 M550 96 l5 -7 l5 7 M566 112 l5 -7 l5 7"/>
+      </g>
+      <!-- 南风 -->
+      <path d="M508 70 C486 74 462 76 446 80" fill="none" stroke="#b3271e" stroke-width="1.3" marker-end="url(#wind)"/>
+      <defs><marker id="wind" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#b3271e"/></marker></defs>
+      <!-- 黄河 -->
+      <path d="M644 136 q8 -5 16 0" fill="none" stroke="#8ea9b8" stroke-width="5" stroke-linecap="round"/>
+      <!-- 文字 -->
+      <g font-size="13" text-anchor="middle">
+        <text x="66" y="84" fill="#5c554a">汾河谷地</text>
+        <text x="158" y="84" fill="#5c554a">峨嵋台地</text>
+        <text x="272" y="84" fill="#5c554a">涑水河川道</text>
+        <text x="300" y="100" font-size="11" fill="#9a9081">县城与城区</text>
+        <text x="407" y="118" fill="#3f5b66">盐池</text>
+        <text x="534" y="24" fill="#6b6354">中条山</text>
+        <text x="592" y="100" fill="#5c554a">山南塬</text>
+        <text x="508" y="64" font-size="11" fill="#b3271e">南风</text>
+      </g>
+      <g font-size="11.5" text-anchor="middle" fill="#9a9081">
+        <text x="66" y="145">河津 · 稷山 · 新绛</text>
+        <text x="158" y="145">万荣</text>
+        <text x="272" y="145">临猗 · 闻喜 · 夏县 · 运城城区</text>
+        <text x="592" y="145">芮城 · 平陆 · 垣曲</text>
+        <text x="644" y="124">黄河</text>
+      </g>
+    </svg>
+    <div class="mapcap">由北向南一刀切开运城盆地：两道台地夹一条川，川的尽头是一池盐，盐的南边是翻不过去的山（示意，不按比例）</div>
+  </div>
+
+  <p class="lead"><strong>因何而兴：盐。</strong>运城是全国唯一一座“为盐而设的城”。它不因山得名、不因河得名，而是因“盐运”得名。运城盐湖面积约 132 平方公里，是世界三大硫酸钠型内陆盐湖之一；碳十四测定表明，约 4600 年前先民就在此靠中条山吹来的南风晒盐——“南风起，盐始生”。战国时这里叫“盐氏”，汉代叫“司盐城”，元初叫路村。<em class="q">元至正十六年（1356），盐运使那海德俊请准筑城，当年八月动工、岁末竣工</em>，城周九里十三步，俗称凤凰城；因为运司驻扎于此，明以后叫“运司城”，简称运城。</p>
+
+  <p class="lead">唐代发明垦畦浇晒法之后，河东盐利一度约占全国财政收入的八分之一。为了护住这池盐，池周围从唐代的壕篱、宋代的拦马墙，一路修到明代周长约百余里的禁墙，只留育宝、佑宝、成宝三座禁门；池北又挖出姚暹渠，把中条山下来的洪水导向伍姓湖，不让“客水”冲淡卤水。古人一句话说尽了城和池的关系：<strong>“运治非盐池不立，盐池非运治莫统也。”</strong></p>
+
+  <p class="lead">运城两千多年里真正特别的，是<strong>区域中心一直在换地方</strong>。秦汉的河东郡治在安邑，隋唐的河中府在蒲州，盐务重镇在解州，最后落到盐池北岸的路村。原因不神秘：<strong>行政跟着税源和交通走</strong>——都城在关中时，渡口比盐池更要紧；宋元以后盐税成了国库大头，衙门就搬到了池边。</p>
+
+  <div class="mapwrap">
+    <svg viewBox="0 0 680 150" role="img" aria-label="运城区域中心三次迁移示意：安邑、蒲州、运城">
+      <rect x="0" y="0" width="680" height="150" fill="#fbf9f2"/>
+      <path d="M60 84 H620" stroke="#e3dccb" stroke-width="1.5"/>
+      <path d="M150 84 H560" stroke="#a8791f" stroke-width="1.2" stroke-dasharray="3 5"/>
+      <g fill="#f7f4ec" stroke="#a8791f" stroke-width="1.6">
+        <circle cx="110" cy="84" r="26"/><circle cx="330" cy="84" r="30"/><circle cx="560" cy="84" r="38"/>
+      </g>
+      <circle cx="110" cy="84" r="7" fill="#c9a24a"/><circle cx="330" cy="84" r="8" fill="#c9a24a"/><circle cx="560" cy="84" r="9" fill="#b3271e"/>
+      <g font-size="15" text-anchor="middle" fill="#211d18" font-weight="700">
+        <text x="110" y="28">安邑</text><text x="330" y="28">蒲州</text><text x="560" y="28">运城</text>
+      </g>
+      <g font-size="12" text-anchor="middle" fill="#5c554a">
+        <text x="110" y="47">今夏县禹王城</text><text x="330" y="47">今永济蒲州</text><text x="560" y="47">今盐湖区老城</text>
+        <text x="110" y="128">战国魏都 · 秦汉河东郡治</text><text x="330" y="128">北周置州 · 唐河中府、中都</text><text x="560" y="128">1356 年盐务筑城，沿用至今</text>
+      </g>
+      <g font-size="11.5" text-anchor="middle" fill="#9a9081">
+        <text x="220" y="76">渡口</text><text x="445" y="76">盐税</text>
+      </g>
+    </svg>
+    <div class="mapcap">圆心三迁：从管盐的郡城，到渡河的府城，再到收税的专城</div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-when">战国—西晋</div>
+      <div class="tl-what">安邑：最早的区域中心</div>
+      <div class="tl-desc">战国魏都、秦置河东郡，郡治都在安邑（今夏县禹王城遗址），汉在安邑设盐官。城放在盐池东北十几公里外，是因为那里背靠涑水河川道、朝着通往平阳的大道，既管得住盐池，又方便上下沟通。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">北周—唐</div>
+      <div class="tl-what">蒲州：中心西移到黄河边</div>
+      <div class="tl-desc">因为都城在长安，河东的盐、铜、绢都要过河入关，蒲津渡成了国家渡口。开元九年（721）蒲州升河中府、置中都，当年即停，乾元三年（760）恢复；开元十二年（724）铸八尊铁牛锚住浮桥。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">五代—元</div>
+      <div class="tl-what">解州与路村：衙门往池边靠</div>
+      <div class="tl-desc">五代汉乾祐元年（948）置解州；宋在安邑、解州分置榷盐官。蒙古太宗八年（1236），河东都转盐运使司迁驻盐池北岸的路村——离池二十里的解州，来回已经不够近了。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">1356—1911</div>
+      <div class="tl-what">运城：为盐单独筑一座城</div>
+      <div class="tl-desc">至正十六年（1356）筑城，明承元制，池周禁墙合拢、七十二道堤堰到位，城里是运司衙署、运学与书院。一座功能单一的盐务专城，靠一池盐撑了五百多年。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">1935—2000</div>
+      <div class="tl-what">三次拓宽：铁路、禹都、设市</div>
+      <div class="tl-desc">1935 年南同蒲铁路通到老城边；盐池在 20 世纪 80 年代停止产盐、转产芒硝和硫化碱；1990 年代禹都开发区把城往东拉；1983 年运城撤县设市（县级），2000 年撤地设市，原县级市改称盐湖区。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">2005 至今</div>
+      <div class="tl-what">向北要新城，向南“退”</div>
+      <div class="tl-desc">2005 年机场通航，2014 年大西高铁运城北站投用，2019 年浩吉铁路穿境，城市重心越过涑水街向北铺开北部新城与盐湖高新区；2020 年 9 月起盐湖“退盐还湖”，由工业基地转为城市生态空间。</div>
+    </div>
+  </div>
+
+  <div class="aside">
+    <h3>今天这张图怎么读：一核、两轴、三翼、七支点</h3>
+    <p>省政府批复的《运城市国土空间总体规划（2021—2035 年）》把市域定成“一核三翼七支点”的新型城镇化格局。<strong>一核</strong>是盐湖—临猗—夏县一体化；<strong>三翼</strong>是永济、河津、闻喜三个市域副中心；<strong>七支点</strong>是万荣、稷山、新绛、绛县、垣曲、平陆、芮城七个县城。支撑它的是两条轴：大运高速—大西高铁这条南北轴，呼北高速—浩吉铁路这条过境轴。</p>
+    <p>注意这个格局里的因果：<strong>三翼正好是三个最不像“盐城”的县</strong>——河津靠煤和铝，永济靠电机和文旅，闻喜靠玻璃、金属镁。盐养出了中心，资源养出了两翼。</p>
+  </div>
+</section>
+
+<!-- ========== 贰 中心城区 ========== -->
+<section id="core">
+  <div class="sec-eyebrow">贰 · 中心城区</div>
+  <h2 class="sec-title">把地图放大到街道尺度</h2>
+  <div class="sec-kicker">盐湖区：老城在池北，新城一路往北叠</div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">盐湖区常住人口</div><div class="v">100.75 万</div><div class="n">2025 年末，比上年增加 6239 人</div></div>
+    <div class="stat"><div class="k">盐湖区 GDP</div><div class="v">414.8 亿</div><div class="n">2025 年，三产占 73.6%</div></div>
+    <div class="stat"><div class="k">盐湖区城镇化率</div><div class="v">78.49%</div><div class="n">高出全市 23 个百分点</div></div>
+    <div class="stat"><div class="k">市城区建设规模</div><div class="v">88.9 → 200 km²</div><div class="n">2035 年规划建设用地</div></div>
+  </div>
+
+  <div class="mapwrap">
+    <svg viewBox="0 0 680 400" role="img" aria-label="运城中心城区空间结构示意图：老城片区居中，北部新城和盐湖高新区在北，禹都与空港在东，解州在西，盐池和中条山在南">
+      <rect x="0" y="0" width="680" height="400" fill="#fbf9f2"/>
+      <g stroke="#efe9dc" stroke-width="1">
+        <path d="M0 50h680M0 100h680M0 150h680M0 200h680M0 250h680M0 300h680M0 350h680"/>
+        <path d="M60 0v400M120 0v400M180 0v400M240 0v400M300 0v400M360 0v400M420 0v400M480 0v400M540 0v400M600 0v400M660 0v400"/>
+      </g>
+      <!-- 盐池（畦格） -->
+      <path d="M170 322 L470 308 L520 332 L430 350 L200 350 Z" fill="#a8c3cd" opacity=".9"/>
+      <g stroke="#fbf9f2" stroke-width=".9"><path d="M200 330 H500 M240 318 V348 M300 316 V349 M360 314 V349 M420 313 V348"/></g>
+      <text x="345" y="340" font-size="15" fill="#3f5b66" text-anchor="middle">盐　池（退盐还湖 · 城市内湖）</text>
+      <!-- 中条山 -->
+      <path d="M120 358 L250 346 L380 358 L520 344 L640 358 L640 400 L120 400 Z" fill="#cdc4ad"/>
+      <text x="380" y="388" font-size="13" fill="#6b6354" text-anchor="middle">中条山 · 生态屏障（城不可越）</text>
+      <!-- 老城 -->
+      <rect x="250" y="204" width="180" height="96" rx="10" fill="#c9a24a" opacity=".85"/>
+      <text x="340" y="234" font-size="16" fill="#3a2f13" text-anchor="middle">老城片区</text>
+      <text x="340" y="253" font-size="11.5" fill="#4f4020" text-anchor="middle">东城 · 西城 · 南城 · 北城街道</text>
+      <text x="340" y="270" font-size="11.5" fill="#4f4020" text-anchor="middle">池神庙 · 禁墙 · 老商圈 · 传统居住</text>
+      <text x="340" y="287" font-size="11.5" fill="#6b5826" text-anchor="middle">市人民政府：河东街</text>
+      <!-- 行政轴 -->
+      <path d="M340 204 V118" stroke="#a8791f" stroke-width="2.5" marker-end="url(#ah2)"/>
+      <text x="352" y="168" font-size="12" fill="#a8791f">行政 · 科教疏解轴</text>
+      <defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#a8791f"/></marker></defs>
+      <!-- 北部新城 / 高新区 -->
+      <rect x="250" y="62" width="180" height="52" rx="10" fill="#e6d5ab" opacity=".85"/>
+      <text x="340" y="84" font-size="14" fill="#5a4a20" text-anchor="middle">北部新城（涑水街以北）</text>
+      <text x="340" y="102" font-size="11.5" fill="#6d5c31" text-anchor="middle">高铁北站 · 市民功能 · 新居住</text>
+      <rect x="470" y="120" width="130" height="44" rx="10" fill="#e6d5ab" opacity=".6"/>
+      <text x="535" y="139" font-size="12.5" fill="#5a4a20" text-anchor="middle">盐湖高新区</text>
+      <text x="535" y="155" font-size="11" fill="#6d5c31" text-anchor="middle">北相 · 医药 · 永磁 · 制版</text>
+      <!-- 禹都 / 空港 -->
+      <rect x="462" y="214" width="112" height="40" rx="10" fill="#e0c98d" opacity=".8"/>
+      <text x="518" y="239" font-size="12.5" fill="#5a4a20" text-anchor="middle">禹都 · 商贸物流</text>
+      <rect x="520" y="268" width="110" height="40" rx="10" fill="#e0c98d" opacity=".65"/>
+      <text x="575" y="286" font-size="12.5" fill="#5a4a20" text-anchor="middle">空港片区</text>
+      <text x="575" y="301" font-size="11" fill="#6d5c31" text-anchor="middle">关公机场 · 产城融合</text>
+      <!-- 解州 -->
+      <rect x="84" y="236" width="128" height="44" rx="10" fill="#e0c98d" opacity=".7"/>
+      <text x="148" y="254" font-size="12.5" fill="#5a4a20" text-anchor="middle">解州 · 常平</text>
+      <text x="148" y="270" font-size="11" fill="#6d5c31" text-anchor="middle">关帝祖庙 · 家庙</text>
+      <text x="148" y="222" font-size="11" fill="#9a9081">往临猗：盐临夏同城化方向</text>
+      <!-- 方位 -->
+      <g font-size="13" fill="#9a9081"><text x="640" y="26">北 ↑</text><text x="18" y="26">西</text><text x="662" y="215">东</text></g>
+    </svg>
+    <div class="mapcap">中心城区：一核统领、两轴带动、城湖相映、组团发展（示意，不按比例尺）</div>
+  </div>
+
+  <table class="struct">
+    <thead><tr><th>板块</th><th>位置与内容</th></tr></thead>
+    <tbody>
+      <tr><th>老城区</th><td>盐池北岸的老城（今东城、西城、南城、北城街道一带）。<b>池神庙、盐池禁墙、河东池盐博物馆、中国死海</b>都在这一片。元明清的城池肌理、盐务衙署与盐商宅院是它的底子。</td></tr>
+      <tr><th>新城区</th><td><b>北部新城</b>（涑水街以北至复旦大街一带）：承接行政、科教、医疗与新建居住；<b>空港片区</b>在东北，产城融合；<b>西部片区</b>指向解州与盐湖，“池城相映”。</td></tr>
+      <tr><th>政府办公区</th><td>市人民政府驻<b>盐湖区河东街</b>，仍在老城东段。市级行政主轴沿“河东街—涑水街”向北延伸，新的政务服务与市民功能向北部新城疏解；盐湖区政府亦在老城一侧。</td></tr>
+      <tr><th>CBD / 商业中心</th><td>运城没有典型的摩天楼 CBD。商业重心仍是<b>老城的人民路—解放路—河东街传统商圈</b>，北部新城正在长出新的商务与商业设施，整体呈“一主一次”的弱中心结构。</td></tr>
+      <tr><th>产业平台</th><td><b>盐湖高新区</b>（北部，生物医药、稀土永磁、制版印刷、水泵与矿用风机）；<b>运城经济技术开发区</b>；<b>空港经济开发区</b>。全市形成“2+8”开发区格局。市域产业：现代农业（粮、果、菜、畜）、煤电铝材、金属镁、运输装备（大运汽车）、医药（亚宝）、文旅（关公、盐湖、黄河）。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="aside">
+    <h3>人口这道题</h3>
+    <p>2025 年末全市常住人口 463.23 万，一年减少 3.96 万；出生率 5.24‰、死亡率 9.35‰，自然增长率 −4.11‰。城镇化率 55.49%，仍明显低于全国平均。<strong>总量在收缩、城镇化仍在推进</strong>——这类城市的典型动作是“做大城市中心城区、收缩乡村”，用首位度对抗人口外流。</p>
+    <p>盐湖区是唯一的例外：2025 年末常住人口 100.75 万，一年增加 6239 人，城镇化率 78.49%。也就是说，<strong>市域的人在变少，但往中心城区集中</strong>——这正是“盐临夏一体化”要顺势接住的那股人流。</p>
+  </div>
+
+  <div class="dirs">
+    <div class="dir"><div class="h"><span class="arrow">↑</span>北：主方向</div><p>北部新城 + 盐湖高新区 + 运城北站。行政、教育、医疗、科创、产业增量都往这边放，是“大运城”真正的增长面。</p><span class="tagx">创新 · 产业 · 新城</span></div>
+    <div class="dir"><div class="h"><span class="arrow">↗</span>东 / 东北：门户</div><p>禹都商贸 + 空港经济开发区 + 盐湖国际机场。走的是“铁公机”枢纽与物流，也是对接晋陕豫黄河金三角的出口。</p><span class="tagx">门户 · 物流</span></div>
+    <div class="dir"><div class="h"><span class="arrow">↓</span>南：不可越</div><p>中条山与盐湖。城市在这里是“退”的：退盐还湖、生态修复、文旅化。南面是运城最好的风景，也是最硬的一条红线。</p><span class="tagx">生态 · 文旅</span></div>
+    <div class="dir"><div class="h"><span class="arrow">←</span>西：文脉与同城化</div><p>解州关帝庙、常平家庙、西塬一带，是文旅主轴；远期沿临猗方向推进盐临夏同城化，把“一市一区”做成“一市多区”。</p><span class="tagx">文旅 · 同城化</span></div>
+  </div>
+
+  <p class="lead"><strong>一句话理解运城中心城区：</strong>一座为收盐税而生的城，盐停产后靠化工接续，如今把盐池还给城市当公园，然后掉头向北、向东找新的产业与人口。</p>
+</section>
+
+<!-- ========== 叁 十三县市区 ========== -->
+<section id="compare">
+  <div class="sec-eyebrow">叁 · 横向对照</div>
+  <h2 class="sec-title">同一套问题，十三种答案</h2>
+  <div class="sec-kicker">把“因何而兴”拿去问每一个县，答案各不相同——这正是运城不是一个“大盐城”的原因</div>
+
+  <div class="tscroll">
+  <table class="cmp">
+    <thead><tr><th>县市区</th><th>因何而兴</th><th>今天靠什么</th><th>七普常住</th><th>在市域格局里</th></tr></thead>
+    <tbody>
+      <tr><th>盐湖区</th><td>1356 年为盐务筑的专城，凤凰城</td><td>市域中心；医药、永磁、制版等高新区产业；盐湖文旅。2025 年 GDP 414.8 亿，三产占 73.6%</td><td>92.83 万</td><td><span class="lv core">一核</span></td></tr>
+      <tr><th>临猗县</th><td>古称郇阳。春秋时猗顿在此“以盬盐起”，栽果务桑而富甲天下</td><td>苹果 70 万亩，水果面积、产量居全国县级前列；渔药等特色专业镇</td><td>48.26 万</td><td><span class="lv core">一核 · 盐临夏</span></td></tr>
+      <tr><th>夏县</th><td>“禹都安邑”所在；西阴村、东下冯、禹王城都在县境</td><td>司马温公祠等国保；现代农业；水头工业园被总规列为一体化“四引擎”之一</td><td>28.79 万</td><td><span class="lv core">一核 · 盐临夏</span></td></tr>
+      <tr><th>永济市</th><td>蒲坂—蒲州—河中府，黄河渡口；唐开元年间一度为中都</td><td>中车永济电机（1969 年建厂）的轨道交通牵引电机；鹳雀楼、普救寺、五老峰文旅</td><td>39.49 万</td><td><span class="lv wing">三翼 · 副中心</span></td></tr>
+      <tr><th>河津市</th><td>龙门（禹门口）渡口，地下有煤、有铝</td><td>铝工业（中铝山西新材料）与焦化（阳光焦化）双主导；氧化铝产能 250 万吨</td><td>39.26 万</td><td><span class="lv wing">三翼 · 副中心</span></td></tr>
+      <tr><th>闻喜县</th><td>汉武帝巡行至此闻捷报而得名；裴柏村“中华宰相村”</td><td>玻璃器皿、金属镁；山西小麦主产区；酒务头商代墓地</td><td>35.53 万</td><td><span class="lv wing">三翼 · 副中心</span></td></tr>
+      <tr><th>万荣县</th><td>汾阴后土祠——汉武帝亲临祭祀后土之地</td><td>后土祠、飞云楼、李家大院；混凝土外加剂专业镇；苹果、中药材</td><td>36.20 万</td><td><span class="lv pt">七支点</span></td></tr>
+      <tr><th>稷山县</th><td>后稷教民稼穑的传说地，稷王山在此</td><td>板枣 15.3 万亩，千年以上古枣树 1.75 万棵；蛋鸡存栏 2300 万只，居全国第三</td><td>31.61 万</td><td><span class="lv pt">七支点</span></td></tr>
+      <tr><th>新绛县</th><td>绛州州城，汾河边的州治</td><td>绛州古城、绛守居园池、绛州鼓乐；蔬菜、油桃、远志等药材</td><td>28.22 万</td><td><span class="lv pt">七支点</span></td></tr>
+      <tr><th>绛县</th><td>中条山的铜：西吴壁是中原已知最早、最大的夏商冶铜遗址</td><td>太阴寺等国保；中条山北麓的山区县</td><td>22.69 万</td><td><span class="lv pt">七支点</span></td></tr>
+      <tr><th>垣曲县</th><td>世纪曙猿化石、垣曲商城；中条山铜矿，唐代“绛州之炉三十”</td><td>铜矿开采冶炼；历山、古城湿地生态文旅；九成以上国土是山地丘陵</td><td>19.78 万</td><td><span class="lv pt">七支点</span></td></tr>
+      <tr><th>平陆县</th><td>虞坂古盐道——把盐池的盐翻过中条山运往河南</td><td>黄河湿地的大天鹅、古盐道文旅；黄河北岸的塬区县</td><td>20.51 万</td><td><span class="lv pt">七支点</span></td></tr>
+      <tr><th>芮城县</th><td>西侯度、古魏城；西侯度是中国最早的人类用火实证</td><td>亚宝药业为链主的医药集群；光伏等新能源装机居全市首位；永乐宫</td><td>34.29 万</td><td><span class="lv pt">七支点</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sim-note">人口为第七次全国人口普查（2020 年）常住人口；产业信息来自各县政府门户网站与运城市政府公开材料。</p>
+
+  <div class="aside">
+    <h3>四条规律</h3>
+    <p><strong>一、起点就是约束。</strong>盐池在南、中条山在池南，所以运城从筑城那天起就只能向北、向东长；七百年里换了三轮产业，方向一直没变。</p>
+    <p><strong>二、中心跟着税源和交通走。</strong>安邑—蒲州—运城的三次迁移，背后是郡县、渡口、盐税三种“收入”的轮换；1935 年以后铁路和机场接过了这个角色。</p>
+    <p><strong>三、县域靠资源分工。</strong>北部河津是铝和焦，西部永济是电机，南部三县是文旅和果业，东部垣曲、绛县守着铜——十三种答案拼起来，才是一个完整的运城。</p>
+    <p><strong>四、人口决定动作。</strong>全市一年少 3.96 万人，盐湖区一年多 6239 人；于是所有动作都指向同一件事——把中心城区做大，接住从县里流出来的人。</p>
+  </div>
+</section>
+
+<!-- ========== 肆 词典 ========== -->
+<section id="glossary">
+  <div class="sec-eyebrow">肆 · 名词小词典</div>
+  <h2 class="sec-title">读懂运城的十二个词</h2>
+  <dl class="gloss">
+    <dt>河东</dt><dd>运城古称，因在黄河以东而得名。秦置河东郡，唐设河东道，今天说“河东”通常就是指运城。</dd>
+    <dt>盬</dt><dd>读 gǔ，专指河东盐池之盐。《说文解字》里为它单立了一个字——“盬盐”就是运城盐池出产的池盐。</dd>
+    <dt>垦畦浇晒法</dt><dd>唐代发明的产盐工艺，又称五步产盐法：把卤水引进畦格，借日光和南风结晶。它取代了自然结晶、集工捞采的老办法，被列为国家级非物质文化遗产。</dd>
+    <dt>禁墙</dt><dd>环盐池而筑的护盐围墙。唐代有壕篱，宋代有拦马墙，明成化年间砌成周长约百余里的墙体，只留育宝、佑宝、成宝三座禁门。</dd>
+    <dt>姚暹渠</dt><dd>盐池北岸的泄洪渠，北魏时由都水校尉元清开凿永丰渠，隋代都水监姚暹重修，用来把中条山下来的洪水导向伍姓湖，保护盐池。</dd>
+    <dt>盐运司 · 运学</dt><dd>管理河东盐政的机构。蒙古太宗八年（1236）迁驻池北路村，运城由此而生；元代盐运使奥屯茂还创办了专收盐商、盐丁子弟的“运学”。</dd>
+    <dt>河东郡 · 河中府</dt><dd>两个不同时代的“上级”。秦汉河东郡治安邑（今夏县），唐河中府治蒲州（今永济），都是当时的区域中心。</dd>
+    <dt>峨嵋台地</dt><dd>夹在汾河与涑水河之间的一块黄土台地，万荣县城就在上面。它把运城盆地分成南北两条川道。</dd>
+    <dt>盐临夏一体化</dt><dd>盐湖—临猗—夏县三区县一体化发展，是市域国土空间规划的“一核”，也是运城做大中心城区的主要抓手。</dd>
+    <dt>一核两轴三翼七支点</dt><dd>运城市域城镇格局：一核即盐临夏，两轴为大运高速—大西高铁轴和呼北高速—浩吉铁路轴，三翼为永济、河津、闻喜，七支点为其余七县。</dd>
+    <dt>退盐还湖</dt><dd>2020 年 9 月起，运城把盐湖从工业生产基地转为生态与文旅空间的工程，是资源型城市“把产业退掉、把生态还给城市”的代表动作。</dd>
+    <dt>一城两区三门户</dt><dd>2024 年底运城确立的目标和思路：建设富裕文明幸福的好运之城；创建黄河流域生态保护和高质量发展先行区、新时代党建引领基层治理示范区；打造产业转移优先承接、文商融合旅游热点、内陆地区对外开放三个门户。</dd>
+  </dl>
+</section>
+
+<footer class="site-foot">
+  <span>资料来源：运城市、盐湖区 2025 年国民经济和社会发展统计公报；运城市第七次全国人口普查公报；山西省人民政府关于运城市国土空间总体规划（2021—2035 年）的批复；运城市人民政府网、运城市大事记；山西省文物局、新华网、人民网关于西侯度与河东考古的报道</span>
+  <span>© zzht</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+var svg=document.getElementById('ringMap'); if(!svg) return;
+
+/* ---------- 数据：十二道年轮 ---------- */
+var RINGS=[
+{n:'远火',y:'距今约 243 万—约 6000 年前',c:null,
+ t:'第一道环：先有人，后有城',
+ d:'运城的年轮不能从一座城算起，得从一群人算起。黄河在风陵渡拐了个直角，河西是关中，河东是被中条山与峨嵋台地夹出来的一块盆地。盆地南缘的芮城西侯度，留下了中国最早的人类用火实证。因为盐在这里，后面所有的城才会围着一池水轮转。',
+ e:[['约 4500 万年前','垣曲寨里出土“世纪曙猿”化石'],['约 243 万年前','西侯度人打制石器、用火（2020 年新测年，旧测约 180 万年）'],['约 60 万年前','芮城匼河人接续华北“大石器传统”']]},
+{n:'蚕桑',y:'距今约 6000—约 4000 年',c:null,
+ t:'第二道环：半枚蚕茧，和第一茬盐',
+ d:'1926 年李济在夏县西阴村挖下中国考古学的“第一铲”，带出半枚人工切割的蚕茧——六千年前这里已植桑养蚕。差不多同期，先民开始靠中条山吹来的南风在盐池晒盐。农业、蚕桑、盐凑齐，盐池四周与涑水河沿岸的聚落才密集起来。',
+ e:[['约 6000 年前','西阴村先民养蚕缫丝'],['约 4600 年前','盐池开始人工采盐，“南风起，盐始生”'],['约 4500 年前','芮城清凉寺史前墓地出现成组玉器'],['约前 2100—前 1950','夏县东下冯出现环壕聚落']]},
+{n:'夏墟',y:'约公元前 2070—前 771 年',c:'anyi',
+ t:'第三道环：禹都安邑，和一条运盐的路',
+ d:'文献说“禹都安邑”，考古给出的是东下冯的环壕聚落和垣曲商城——夏商势力都盯着这块盆地。原因不复杂：盐，加上中条山的铜。闻喜千金耙是迄今发现最早的采铜遗址之一，绛县西吴壁是中原已知最早、最大的夏商冶铜遗址。因为铜和盐都要外运，翻过中条山通往河南的虞坂古盐道被凿了出来。',
+ e:[['约前 19—前 16 世纪','东下冯类型：二里头文化在晋南的分支'],['商代早期','垣曲商城：夏末商初商人北上灭夏的军事基地'],['约 3600 年前','绛县西吴壁冶铜（2019 年全国十大考古）'],['商代晚期','闻喜酒务头墓地（2018 年全国十大考古）']]},
+{n:'河东郡',y:'公元前 770—公元 581 年',c:'anyi',
+ t:'第四道环：中心第一次落在安邑',
+ d:'战国时魏都安邑（今夏县禹王城），秦置河东郡，郡治仍在安邑——这是运城第一次成为区域中心，但中心不在今天的运城，而在盐池东北十几公里外。汉代在安邑设盐官，盐铁官营；盐池北岸的盐氏邑改叫司盐城。行政放在安邑，是因为那里既管得住盐池，又背靠涑水河与通往平阳的大道。',
+ e:[['战国','魏都安邑；魏在盐池北置盐氏邑'],['秦','置河东郡，治安邑'],['汉代','汉武帝多次亲临汾阴祭祀后土，作《秋风辞》'],['公元 35 年','黄河古栈道开凿，始行漕运']]},
+{n:'河中府',y:'公元 581—907 年',c:'puzhou',
+ t:'第五道环：中心西移，蒲州做了“中都”',
+ d:'隋唐把重心挪到黄河边的蒲州。因为都城在长安，河东的盐、铜、绢要过河入关，蒲津渡就成了国家渡口：开元九年（721）蒲州升河中府、置中都，当年即停，乾元三年（760）恢复。盐这边，唐代发明垦畦浇晒法，河东盐利约占全国财政收入的八分之一；大历十二年（777）建池神庙。',
+ e:[['589 年','解州始建关帝庙'],['721 / 760 年','蒲州升河中府置中都；后复为河中府'],['724 年','蒲津渡铸八尊铁牛，锚住浮桥'],['唐代','垦畦浇晒法；“天下铸钱炉九十九，绛州之炉三十”'],['738 / 777 年','鸣条岗建舜帝陵庙；建池神庙']]},
+{n:'盐运司城',y:'公元 907—1368 年',c:'yuncheng',
+ t:'第六道环：运城诞生——为盐单独筑一座城',
+ d:'宋以后盐税越来越要紧，盐务机构就往池边靠：蒙古太宗八年（1236）河东都转盐运使司迁到池北的路村。因为盐官、盐商、盐丁都聚在这儿却没有城墙，至正十六年（1356）盐运使那海德俊请准筑城，当年八月至岁末竣工，城周九里十三步，俗称凤凰城。这是全国唯一一座专为盐务而建的城，明以后叫“运司城”，简称运城。',
+ e:[['五代汉乾祐元年','置解州'],['宋代','安邑、解州分置榷盐官，池周筑拦马墙'],['1236 年','河东盐运司迁驻盐池北岸路村'],['1247—1358 年','芮城永乐镇兴建永乐宫'],['1356 年','那海德俊筑圣惠镇新城，运城建城之始']]},
+{n:'盐务专城',y:'公元 1368—1911 年',c:'yuncheng',
+ t:'第七道环：禁墙合拢，一座城管一池盐',
+ d:'明清是这座城的顶点。因为要防私盐，明成化年间把宋代的矮墙砌成周长约百余里的禁墙，只留育宝、佑宝、成宝三座禁门；池周设七十二道堤堰，畦户、堰户、盐户都归盐运使管。盐利还催生了晋商：明初“开中制”下，商人替边镇运粮换盐引，河东盐商由此起家。城里有运学、书院、谯楼，是一座功能单一的盐务专城。',
+ e:[['明初','行“开中制”，河东盐商兴起'],['1474 年','明修盐池禁墙，设三禁门'],['1604 年','河东盐池产量达 2.8 亿斤，为历史峰值'],['1757 年','黑河被淹，盐池由盛转衰']]},
+{n:'铁路',y:'公元 1912—1949 年',c:'yuncheng',
+ t:'第八道环：第一条铁路，城市第一次跳出城墙',
+ d:'1935 年南同蒲铁路通到运城，运城站就设在老城边上——这是城市第一次被铁路而不是盐池定义位置。但盐池已在走下坡路：黑河淹没后产量再没恢复，潞盐渐渐失去市场。1941 年中条山战役，整条山脉成了前线。',
+ e:[['1935 年','南同蒲铁路通车，运城站建成'],['1941 年','中条山战役']]},
+{n:'化工',y:'公元 1949—1978 年',c:'yuncheng',
+ t:'第九道环：盐不产了，城靠化工活下去',
+ d:'1950 年设运城专区，行署驻运城镇；1971 年恢复运城地区。因为食盐可以被海盐、井盐替代，20 世纪 80 年代前后盐池停止产盐，转产芒硝、硫化碱等无机盐化工，运城第一次有了现代工业和产业工人。同期，1969 年铁道部永济电机厂在永济落地；永乐宫因三门峡水库整体搬迁到芮城县城北。',
+ e:[['1950 年','设运城专区，驻运城镇'],['1959—1965 年','永乐宫整体搬迁'],['1969 年','永济电机厂建厂'],['1971 年','恢复运城地区'],['20 世纪 80 年代','盐池停止产盐，转产无机盐化工']]},
+{n:'设市',y:'公元 1979—2000 年',c:'yuncheng',
+ t:'第十道环：向东拓宽，禹都与设市',
+ d:'老城装不下了。因为盐池在南、中条山在更南，城市只能往东和往北找地：1990 年代禹都经济技术开发区与禹都市场在老城以东兴起，是运城的第一次“拓宽”。1983 年运城撤县设市（县级），2000 年撤地设市，原县级市改称盐湖区——“运城”从一个镇的名字，变成了约 1.42 万平方公里的名字。',
+ e:[['1983 年','运城县改县级运城市'],['1990 年代','禹都经济开发区兴起，城市开始东进'],['2000 年','撤地设市，原县级运城市改盐湖区']]},
+{n:'铁公机',y:'公元 2001—2013 年',c:'yuncheng',
+ t:'第十一道环：机场、重卡与北门外的新城',
+ d:'进入新世纪，运城陆续拿到“铁公机”里的几样：2005 年 2 月机场通航；2009 年大运汽车“大运一号”重卡下线，填补了山西自主生产重卡的空白。城市重心开始越过涑水街向北，北部新城与盐湖高新区（北相）铺开——这一次拓宽的线，是机场干道和北向的城市主干道。',
+ e:[['2004 年','南风广场建成'],['2005 年 2 月','运城机场（张孝）通航'],['2009 年 10 月','大运汽车重卡下线'],['2010 年代','北部新城、盐湖高新区起步']]},
+{n:'退盐还湖',y:'公元 2014—2025 年',c:'yuncheng',
+ t:'第十二道环：把盐池还给城，掉头向北',
+ d:'2014 年 7 月运城北站运营，2019 年浩吉铁路穿境。因为盐池的矿产已近枯竭、生态欠账太重，2020 年 9 月起“退盐还湖”，盐湖从工业基地变成城市生态空间与文旅名片。与此同时，中心城区沿“河东街—涑水街”向北铺北部新城，总规提出“一核统领、两轴带动、城湖相映、组团发展”，市域推进盐湖—临猗—夏县一体化。',
+ e:[['2014 年 7 月','大西高铁运城北站投用'],['2019 年 9 月','浩吉铁路开通，运城西站启用'],['2020 年 9 月起','盐湖“退盐还湖”'],['2024 年 12 月','“一城两区三门户”目标和思路确立'],['2025 年','全市 GDP 2248.0 亿元，常住人口 463.23 万']]}
+];
+var N=RINGS.length, SEC=7.5, TOTAL=N*SEC;
+var NUM=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
+
+/* ---------- 数据：城址与遗址（经纬度，近似） ---------- */
+var SITES=[
+ {id:'xihoudu',n:'西侯度',ll:[110.74,34.755],b:0,k:'ruin',lab:'r'},
+ {id:'kehe',n:'匼河',ll:[110.69,34.675],b:0,k:'ruin',lab:'l'},
+ {id:'shuyuan',n:'世纪曙猿',ll:[111.56,35.385],b:0,k:'ruin',lab:'l'},
+ {id:'xiyin',n:'西阴村',ll:[111.30,35.085],b:1,k:'ruin',lab:'b'},
+ {id:'dongxiafeng',n:'东下冯',ll:[111.14,35.235],b:1,k:'ruin',lab:'l'},
+ {id:'qingliangsi',n:'清凉寺',ll:[110.63,34.78],b:1,k:'ruin',lab:'l'},
+ {id:'yanchi',n:'先民采盐',ll:[111.05,35.005],b:1,k:'ruin',lab:'l'},
+ {id:'anyi',n:'安邑 · 夏县',ll:[111.18,35.14],b:2,k:'city',r:[11,10],wall:1,lab:'r'},
+ {id:'hejin',n:'河津',ll:[110.71,35.575],b:2,k:'town',r:[12,9],lab:'b'},
+ {id:'puzhou',n:'蒲州 · 河中府',ll:[110.305,34.845],b:2,k:'city',r:[10,9],wall:1,lab:'b',clip:function(x){return x<97;}},
+ {id:'jiangzhou',n:'绛州 · 新绛',ll:[111.22,35.615],b:3,k:'town',r:[11,8],lab:'t'},
+ {id:'houtu',n:'后土祠',ll:[110.47,35.36],b:3,k:'shrine',lab:'t'},
+ {id:'xiezhou',n:'解州 · 关帝庙',ll:[110.855,34.925],b:4,k:'town',r:[9,8],lab:'l'},
+ {id:'yuncheng',n:'运城',ll:[111.00,35.05],b:5,k:'city',r:[38,50],wall:1,lab:'l',clip:function(x,y){return y>340||x>338;}},
+ {id:'konggang',n:'',ll:[111.085,35.075],b:10,k:'town',r:[17,14],clip:function(x,y){return y>338;}},
+ {id:'beixiang',n:'',ll:[111.03,35.125],b:10,k:'town',r:[15,14]},
+ {id:'yongle',n:'永乐宫',ll:[110.52,34.72],b:5,k:'shrine',lab:'r',lab0:'l',mv:8,to:[110.72,34.715]},
+ {id:'yongji',n:'永济',ll:[110.45,34.885],b:6,k:'town',r:[12,10],lab:'t'},
+ {id:'ruicheng',n:'芮城',ll:[110.69,34.70],b:6,k:'town',r:[12,9],lab:'b'},
+ {id:'pinglu',n:'平陆',ll:[111.22,34.735],b:6,k:'town',r:[12,9],lab:'r'},
+ {id:'linyi',n:'临猗',ll:[110.77,35.145],b:6,k:'town',r:[12,10],lab:'t'},
+ {id:'wanrong',n:'万荣',ll:[110.72,35.42],b:6,k:'town',r:[12,9],lab:'t'},
+ {id:'wenxi',n:'闻喜',ll:[111.22,35.365],b:6,k:'town',r:[12,9],lab:'r'},
+ {id:'jishan',n:'稷山',ll:[110.88,35.60],b:6,k:'town',r:[12,8],lab:'t'},
+ {id:'jiangxian',n:'绛县',ll:[111.57,35.49],b:6,k:'town',r:[12,10],lab:'r'},
+ {id:'yuanqu',n:'垣曲',ll:[111.67,35.30],b:6,k:'town',r:[12,11],lab:'r'},
+ {id:'chishenmiao',n:'池神庙',ll:[110.99,35.034],b:4,k:'lm',lab:'r'},
+ {id:'shundi',n:'舜帝陵 738',ll:[111.01,35.145],b:4,k:'lm',lab:'l'},
+ {id:'yudu',n:'',ll:[111.065,35.035],b:9,k:'lm',lab:'r'},
+ {id:'airport',n:'',ll:[111.06,35.08],b:10,k:'lm',lab:'r'},
+ {id:'northstation',n:'高铁北站 2014',ll:[111.025,35.095],b:11,k:'lm',lab:'t'}
+];
+var LINES=[
+ {id:'yuban',b:2,cls:'path-old',pts:[[111.13,34.99],[111.16,34.92],[111.19,34.84],[111.22,34.77]]},
+ {id:'rail',b:7,cls:'path-rail',pts:[[111.40,35.62],[111.30,35.42],[111.14,35.17],[111.02,35.05],[110.86,34.935],[110.60,34.90],[110.45,34.885],[110.34,34.64]]}
+];
+var RIVER=[[110.68,35.86],[110.70,35.66],[110.60,35.55],[110.48,35.42],[110.40,35.25],[110.35,35.05],[110.33,34.85],[110.33,34.62],[110.55,34.62],[110.85,34.63],[111.10,34.67],[111.30,34.72],[111.55,34.80],[111.80,34.92],[111.86,34.98]];
+var FENHE=[[111.46,35.76],[111.30,35.66],[111.22,35.615],[111.05,35.595],[110.78,35.575],[110.62,35.50],[110.47,35.37]];
+var SUSHUI=[[111.52,35.33],[111.30,35.22],[111.12,35.135],[110.92,35.085],[110.70,35.06],[110.55,34.955],[110.40,34.90]];
+var ZHONGTIAO_U=[[110.36,34.75],[110.60,34.825],[110.90,34.945],[111.15,35.03],[111.38,35.105],[111.50,35.26],[111.52,35.42],[111.75,35.52],[111.86,35.60]];
+var ZHONGTIAO_D=[[110.36,34.68],[110.60,34.77],[110.90,34.91],[111.15,34.975],[111.38,35.045],[111.42,35.23],[111.44,35.40],[111.70,35.50],[111.86,35.58]];
+var EMEI=[[110.55,35.52],[111.05,35.50],[111.30,35.40],[111.25,35.30],[110.80,35.28],[110.50,35.36]];
+var LAKE=[[110.90,35.028],[111.02,35.03],[111.12,35.027],[111.12,34.99],[111.02,34.982],[110.90,34.988]];
+
+/* ---------- 投影与画布 ---------- */
+var NS='http://www.w3.org/2000/svg';
+var KX=320.3,KY=392,LON0=110.12,LAT0=35.86,PAD=14;
+function P(ll){return [PAD+(ll[0]-LON0)*KX, PAD+(LAT0-ll[1])*KY];}
+function el(name,attrs,parent){var e=document.createElementNS(NS,name);for(var k in attrs){e.setAttribute(k,attrs[k]);}if(parent){parent.appendChild(e);}return e;}
+function txt(parent,attrs,s){var e=el('text',attrs,parent);e.textContent=s;return e;}
+function f1(n){return (Math.round(n*10)/10).toString();}
+function poly(pts){return pts.map(function(p){return f1(p[0])+' '+f1(p[1]);}).join(' L');}
+function smooth(pts){
+  var d='M'+f1(pts[0][0])+' '+f1(pts[0][1]),i,p0,p1,p2,p3;
+  for(i=0;i<pts.length-1;i++){
+    p0=pts[i-1]||pts[i];p1=pts[i];p2=pts[i+1];p3=pts[i+2]||p2;
+    d+='C'+f1(p1[0]+(p2[0]-p0[0])/6)+' '+f1(p1[1]+(p2[1]-p0[1])/6)+' '+f1(p2[0]-(p3[0]-p1[0])/6)+' '+f1(p2[1]-(p3[1]-p1[1])/6)+' '+f1(p2[0])+' '+f1(p2[1]);
+  }
+  return d;
+}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function seed(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+
+var defs=el('defs',{},svg);
+var pat=el('pattern',{id:'panGrid',width:6,height:4,patternUnits:'userSpaceOnUse'},defs);
+el('rect',{width:6,height:4,fill:'#b4ccd4'},pat);
+el('path',{d:'M0 0h6M0 0v4',stroke:'#f4f0e4','stroke-width':'.7'},pat);
+pat=el('pattern',{id:'loess',width:7,height:7,patternUnits:'userSpaceOnUse'},defs);
+el('circle',{cx:1.6,cy:1.6,r:.75,fill:'#cdb983'},pat);
+el('circle',{cx:5.1,cy:5.1,r:.55,fill:'#d6c59a'},pat);
+pat=el('pattern',{id:'ridge',width:12,height:9,patternUnits:'userSpaceOnUse'},defs);
+el('path',{d:'M1 7 l3 -4 l3 4 M7 9 l3 -4 l3 4','stroke-width':'.8',fill:'none',stroke:'#a99c7d'},pat);
+
+var gLand=el('g',{},svg),gRing=el('g',{},svg),gLine=el('g',{},svg),gBuild=el('g',{},svg),gSite=el('g',{},svg),gLab=el('g',{},svg),gCog=el('g',{id:'cog'},svg);
+
+/* ---------- 底图：河、山、塬、池 ---------- */
+(function base(){
+  var riv=RIVER.map(P);
+  var rv=smooth(riv),last=riv[riv.length-1];
+  el('rect',{x:-5,y:-5,width:600,height:592,fill:'#ece4d3'},gLand);      // 先铺“省外”底色
+  el('path',{d:rv+' L590 340 L590 -5 L'+f1(riv[0][0])+' -5 Z',fill:'#f4f0e4'},gLand);   // 再铺河东一侧的陆地
+  void last;
+  el('path',{d:'M'+poly(EMEI.map(P))+' Z',fill:'url(#loess)',opacity:'.6'},gLand);   // 峨嵋台地
+  var zt=ZHONGTIAO_U.map(P).concat(ZHONGTIAO_D.map(P).reverse());
+  el('path',{d:'M'+poly(zt)+' Z',fill:'#d9cfb6',opacity:'.9'},gLand);                // 中条山
+  el('path',{d:'M'+poly(zt)+' Z',fill:'url(#ridge)'},gLand);
+  el('path',{d:smooth(RIVER.map(P)),fill:'none',stroke:'#9db6c2','stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round'},gLand);
+  el('path',{d:smooth(FENHE.map(P)),fill:'none',stroke:'#a8bfc9','stroke-width':2.4,'stroke-linecap':'round'},gLand);
+  el('path',{d:smooth(SUSHUI.map(P)),fill:'none',stroke:'#a8bfc9','stroke-width':1.8,'stroke-linecap':'round'},gLand);
+  el('path',{d:'M'+poly(LAKE.map(P))+' Z',fill:'url(#panGrid)',stroke:'#7fa3ad','stroke-width':.9},gLand);
+
+  txt(gLab,{x:58,y:300,class:'lm',transform:'rotate(-90 58 300)'},'黄 河');
+  txt(gLab,{x:330,y:514,class:'lm'},'黄 河');
+  txt(gLab,{x:405,y:324,class:'lm',transform:'rotate(-24 405 324)'},'中条山');
+  txt(gLab,{x:252,y:204,class:'lm'},'峨嵋台地');
+  txt(gLab,{x:298,y:352.5,'text-anchor':'middle','font-size':9.5,fill:'#2f4a54'},'盐湖');
+  txt(gLab,{x:146,y:156,'font-size':9.5,fill:'#4f6b78'},'汾河');
+  txt(gLab,{x:196,y:336,'font-size':9.5,fill:'#4f6b78'},'涑水河');
+  txt(gLab,{x:44,y:530,class:'ll'},'风陵渡');
+  txt(gLab,{x:30,y:250,class:'far'},'陕 西');
+  txt(gLab,{x:470,y:524,class:'far'},'河 南');
+})();
+
+/* ---------- 时代线：盐道、铁路 ---------- */
+LINES.forEach(function(L){
+  var g=el('g',{'class':'pop'},gLine);L.g=g;
+  el('path',{d:smooth(L.pts.map(P)),fill:'none','class':L.cls},g);
+});
+var st=el('style',{},defs);
+st.textContent='#ringMap .path-old{stroke:#b3271e;stroke-width:1.1;stroke-dasharray:2 3}#ringMap .path-rail{stroke:#5c554a;stroke-width:1.5;stroke-dasharray:6 3}';
+
+/* ---------- 城址：标记、标签、城墙 ---------- */
+SITES.forEach(function(s){
+  var p=P(s.ll);s.x=p[0];s.y=p[1];
+  var g=el('g',{'class':'pop'},gSite);s.g=g;
+  if(s.k==='ruin'){
+    el('path',{d:'M'+f1(s.x)+' '+f1(s.y-4.2)+' L'+f1(s.x+4.2)+' '+f1(s.y)+' L'+f1(s.x)+' '+f1(s.y+4.2)+' L'+f1(s.x-4.2)+' '+f1(s.y)+' Z',fill:'#a8791f',stroke:'#f4f0e4','stroke-width':1},g);
+  }else if(s.k==='shrine'){
+    el('path',{d:'M'+f1(s.x-4)+' '+f1(s.y+3)+' h8 v-3 h-8 Z M'+f1(s.x-5.5)+' '+f1(s.y)+' L'+f1(s.x)+' '+f1(s.y-6)+' L'+f1(s.x+5.5)+' '+f1(s.y)+' Z',fill:'#b3271e',stroke:'#f4f0e4','stroke-width':.8},g);
+  }else if(s.k==='lm'){
+    el('circle',{cx:s.x,cy:s.y,r:2.6,fill:'#b3271e',stroke:'#f4f0e4','stroke-width':1},g);
+  }else if(s.wall){
+    var w=s.k==='city'&&s.r[0]>20?16:10,h=s.k==='city'&&s.r[0]>20?11:8;
+    el('rect',{x:f1(s.x-w/2),y:f1(s.y-h/2+(s.r[1]>20?3:0)),width:w,height:h,fill:'rgba(251,249,242,.55)',stroke:'#211d18','stroke-width':1,'stroke-dasharray':'2 1.4'},g);
+  }
+  s.t=txt(g,{x:0,y:0,'class':s.k==='lm'?'ll':'sl'},s.n);
+});
+SITES.forEach(function(s){
+  s.put=function(){
+    var a,t,x=s.x,y=s.y,rx=s.r?s.r[0]:0,ry=s.r?s.r[1]:0,moved=false;
+    if(s.mv&&idxNow>=s.mv){var q=P(s.to);moved=true;x=q[0];y=q[1];
+      s.g.firstChild.setAttribute('transform','translate('+f1(x-s.x)+' '+f1(y-s.y)+')');}
+    else if(s.mv){s.g.firstChild.removeAttribute('transform');}
+    if(s.lab==='l'){a='end';x-=(rx?rx+5:7);y+=3.5;}
+    else if(s.lab==='r'){a='start';x+=(rx?rx+5:(moved?8:7));y+=3.5;}
+    else if(s.lab==='t'){a='middle';y-=(ry?ry+5:8);}
+    else{a='middle';y+=(ry?ry+13:15);}
+    s.t.setAttribute('x',f1(x));s.t.setAttribute('y',f1(y));s.t.setAttribute('text-anchor',a);
+  };
+});
+var idxNow=0;
+
+/* ---------- 示意建筑（固定种子程序生成） ---------- */
+var BL=[];
+SITES.forEach(function(s){
+  if(!s.r){return;}
+  var rnd=mulberry32(seed(s.id)),pitch=s.r[0]>20?2.7:3,gx,gy;
+  for(gy=-s.r[1];gy<=s.r[1];gy+=pitch){
+    for(gx=-s.r[0];gx<=s.r[0];gx+=pitch){
+      var nx=(gx+(rnd()-.5)*pitch*.9)/s.r[0],ny=(gy+(rnd()-.5)*pitch*.9)/s.r[1];
+      var dd=Math.sqrt(nx*nx+ny*ny),o=rnd();
+      if(dd>1||o>.92){continue;}
+      var bx=s.x+nx*s.r[0],by=s.y+ny*s.r[1];
+      if(s.clip&&s.clip(bx,by)){continue;}
+      var w=1.7+rnd()*2.1,h=1.7+rnd()*2.1,t=s.b+(N-1-s.b)*Math.min(1,.12+.8*Math.pow(dd,.9)+rnd()*.25);
+      var e=el('rect',{x:f1(bx-w/2),y:f1(by-h/2),width:f1(w),height:f1(h),rx:.5,'class':'b',fill:t<6?'#a8791f':t<9?'#c9a24a':'#7d99a3'},gBuild);
+      BL.push({t:Math.min(t,N-.05),e:e});
+    }
+  }
+});
+BL.sort(function(a,b){return a.t-b.t;});
+function countTo(v){var lo=0,hi=BL.length;while(lo<hi){var m=(lo+hi)>>1;if(BL[m].t<=v){lo=m+1;}else{hi=m;}}return lo;}
+
+/* ---------- 偏心年轮 ---------- */
+var RG=[];
+RINGS.forEach(function(r,i){
+  if(!r.c){RG.push(null);return;}
+  var c=SITES.filter(function(s){return s.id===r.c;})[0],R=20+13*i,C=2*Math.PI*R;
+  var e=el('circle',{cx:f1(c.x),cy:f1(c.y),r:R,'class':'erc','stroke-dasharray':f1(C),'stroke-dashoffset':f1(C)},gRing);
+  RG.push({e:e,C:C});
+});
+var cenName={anyi:'安邑',puzhou:'蒲州',yuncheng:'运城'};
+el('circle',{cx:0,cy:0,r:9},gCog);el('circle',{cx:0,cy:0,r:4.5},gCog);
+el('line',{x1:-13,y1:0,x2:13,y2:0},gCog);el('line',{x1:0,y1:-13,x2:0,y2:13},gCog);
+txt(gCog,{x:0,y:-17,'class':'ct','text-anchor':'middle'},'环 心');
+gCog.style.opacity=0;
+
+/* ---------- 控制 ---------- */
+var $=function(id){return document.getElementById(id);};
+var scrub=$('scrub'),playBtn=$('playBtn'),tm=$('tm'),eraNo=$('eraNo'),eraName=$('eraName'),eraYears=$('eraYears'),eraTitle=$('eraTitle'),eraText=$('eraText'),eraEv=$('eraEv'),nav=$('ringnav');
+var pos=0,playing=false,shownB=0,shownRing=-1,raf=0,lastTs=0,ended=false,autoRan=false;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){SEC=2.5;TOTAL=N*SEC;}
+scrub.max=(N-.01).toString();
+
+var NB=[];
+RINGS.forEach(function(r,i){
+  var b=document.createElement('button');b.type='button';
+  var n=document.createElement('i');n.textContent=NUM[i];b.appendChild(n);
+  var s=document.createElement('span');s.textContent=r.n;b.appendChild(s);
+  b.setAttribute('aria-label','跳到第'+(i+1)+'道年轮：'+r.n);
+  b.addEventListener('click',function(){pause();seek(i+.02);});
+  nav.appendChild(b);NB.push(b);
+});
+
+function fmt(t){t=Math.max(0,Math.round(t));var m=Math.floor(t/60),s=t%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;}
+function renderEra(i){
+  var r=RINGS[i];
+  eraNo.textContent=NUM[i];eraName.textContent=r.n;eraYears.textContent=r.y;eraTitle.textContent=r.t;eraText.textContent=r.d;
+  while(eraEv.firstChild){eraEv.removeChild(eraEv.firstChild);}
+  r.e.forEach(function(ev){
+    var li=document.createElement('li'),y=document.createElement('span'),x=document.createElement('span');
+    y.className='y';x.className='x';y.textContent=ev[0];x.textContent=ev[1];li.appendChild(y);li.appendChild(x);eraEv.appendChild(li);
+  });
+  NB.forEach(function(b,k){b.classList.toggle('cur',k===i);});
+}
+function apply(){
+  var i=Math.min(N-1,Math.floor(pos));idxNow=i;
+  var c=countTo(pos),k;
+  if(c>shownB){for(k=shownB;k<c;k++){BL[k].e.classList.add('on');}}
+  else if(c<shownB){for(k=c;k<shownB;k++){BL[k].e.classList.remove('on');}}
+  shownB=c;
+  var ns=0;
+  SITES.forEach(function(s){var on=s.b<=i;s.g.classList.toggle('on',on);s.put();if(on&&s.n){ns++;}});
+  LINES.forEach(function(L){L.g.classList.toggle('on',L.b<=i);});
+  RG.forEach(function(r,k){
+    if(!r){return;}
+    var f=pos>=k?Math.min(1,pos-k):0;
+    r.e.style.opacity=f>0?'.75':'0';r.e.style.strokeDashoffset=f1(r.C*(1-f));
+  });
+  var id=RINGS[i].c,cp=id?SITES.filter(function(s){return s.id===id;})[0]:null;
+  gCog.style.opacity=cp?'1':'0';
+  if(cp){gCog.style.transform='translate('+f1(cp.x)+'px,'+f1(cp.y)+'px)';}
+  $('hRing').textContent=(i+1)+' / '+N;
+  $('hCen').textContent=id?cenName[id]:'无（散布）';
+  $('hSite').textContent=ns+' 处';
+  $('hBld').textContent=c.toLocaleString('zh-CN')+' 栋';
+  if(i!==shownRing){renderEra(i);shownRing=i;}
+  scrub.value=pos.toString();tm.textContent=fmt(pos*SEC)+' / '+fmt(TOTAL);
+}
+function seek(p){pos=Math.max(0,Math.min(N-.01,p));ended=false;apply();}
+function tick(ts){
+  if(!playing){return;}
+  var dt=lastTs?(ts-lastTs)/1000:0;lastTs=ts;
+  pos+=dt/SEC;
+  if(pos>=N-.01){pos=N-.01;playing=false;ended=true;playBtn.textContent='↻ 重播';apply();return;}
+  apply();raf=requestAnimationFrame(tick);
+}
+function play(){if(playing){return;}if(ended||pos>=N-.02){pos=0;}playing=true;lastTs=0;playBtn.textContent='❚❚ 暂停';playBtn.setAttribute('aria-label','暂停');raf=requestAnimationFrame(tick);}
+function pause(){if(!playing){return;}playing=false;cancelAnimationFrame(raf);playBtn.textContent='▶ 播放';playBtn.setAttribute('aria-label','播放');}
+
+playBtn.addEventListener('click',function(){if(playing){pause();}else{play();}});
+$('prevBtn').addEventListener('click',function(){pause();var i=Math.floor(pos);seek((pos-i>.25?i:i-1)+.02);});
+$('nextBtn').addEventListener('click',function(){pause();seek(Math.floor(pos)+1+.02);});
+scrub.addEventListener('input',function(){pause();seek(parseFloat(scrub.value)||0);});
+var stage=document.getElementById('stage');
+stage.addEventListener('keydown',function(ev){
+  if(ev.key==='ArrowLeft'){ev.preventDefault();pause();seek(Math.floor(pos)-1+.02);}
+  else if(ev.key==='ArrowRight'){ev.preventDefault();pause();seek(Math.floor(pos)+1+.02);}
+  else if(ev.key===' '){ev.preventDefault();if(playing){pause();}else{play();}}
+  else if(ev.key==='Home'){ev.preventDefault();pause();seek(.02);}
+  else if(ev.key==='End'){ev.preventDefault();pause();seek(N-.02);}
+});
+var vis=true;
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(en){
+    vis=en[0].isIntersecting;
+    if(vis&&!autoRan&&!reduce){autoRan=true;play();}
+    else if(!vis&&playing){pause();}
+  },{threshold:.45}).observe(stage);
+}
+seek(.02);
+})();
+</script>
+</body>
+</html>
